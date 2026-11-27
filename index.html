@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой проект с Firebase</title>
+    <!-- 1. Import Map: указываем браузеру пути к модулям Firebase -->
+    <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+        "firebase/analytics": "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js"
+        // Сюда можно добавить другие сервисы, например:
+        // "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+        // "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+      }
+    }
+    </script>
+</head>
+<body>
+    <h1>Мой проект</h1>
+
+    <!-- 2. Основной скрипт должен иметь type="module" -->
+    <script type="module">
+        // Импортируем функции из тех путей, что указали в Import Map
+        import { initializeApp } from "firebase/app";
+        import { getAnalytics } from "firebase/analytics";
+
+        // Ваша конфигурация из Firebase Console
+        const firebaseConfig = {
+          apiKey: "AIzaSyC4XhHhcSNq2utHBQHnAOtLyctZrllgZx0",
+          authDomain: "android7-c43e9.firebaseapp.com",
+          projectId: "android7-c43e9",
+          storageBucket: "android7-c43e9.firebasestorage.app",
+          messagingSenderId: "910306259883",
+          appId: "1:910306259883:web:aaef943b55bfc5e9ca58ee",
+          measurementId: "G-5XKZGRBE3W"
+        };
+
+        // Инициализация Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+
+        console.log("Firebase успешно инициализирован!", app);
+    </script>
+</body>
+</html>
