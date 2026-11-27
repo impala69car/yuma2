@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Юма — ТворчествоМаркет</title>
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#1b1f2a;--mut:#6b7385;--ac:#5b7cf6;--bd:#d5dbea;--ok:#2e9e5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{padding:8px 12px;border-radius:10px;color:var(--tx);text-decoration:none;background:var(--card);font-size:14px}
+nav a.on{background:var(--ac);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;max-width:100%}
+button{cursor:pointer;background:#fff;color:var(--tx);border:1px solid var(--bd)}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button.d{background:#fff;color:#d9534f}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar input{flex:1 1 180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
+.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bd)}
+.card div{padding:10px 12px}
+.price{font-weight:700;color:var(--ac)}
+.mut{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.modal{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.modal>div{background:var(--bg);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.modal img{width:100%;border-radius:12px}
+form{display:grid;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--bd)}
+h2{margin:6px 0 12px}
+body{background:#fff;min-height:100vh}
+.card,.row{box-shadow:0 2px 12px #1b1f2a1a}
+@media (min-width:900px){main{max-width:1200px;padding:24px 32px}.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.modal{align-items:center}.modal>div{border-radius:18px;max-width:560px}header{padding:12px 32px}#app form{max-width:560px}}
+@media (max-width:600px){nav{width:100%;margin-left:0;overflow-x:auto}nav a{white-space:nowrap}}
+header{background:#fff;border-bottom:3px solid #6a8cf8}
+header b{color:var(--tx)}
+header .mut{color:var(--mut)}
+nav a{background:#fff;color:#1b1f2a}
+nav a.on{background:#6a8cf8;color:#fff}
+button:hover{background:#eef1fb}
+.bar button:not(.g){border-color:#6a8cf8;font-weight:600}
+.card{border:1px solid var(--bd)}
+.card:hover{box-shadow:0 4px 16px #1b1f2a26}
+.price{font-size:18px;color:var(--ac)}
+.tag{background:#eef1fb;color:#1b1f2a}
+h2{display:inline-block}
+.big{display:block;text-align:center;margin-bottom:14px;padding:10px;border-radius:10px;color:var(--tx);text-decoration:none;border:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<header>
+<svg id="logo" width="56" height="56" viewBox="0 0 120 120" aria-label="Юма">
+<ellipse cx="38" cy="30" rx="7" ry="19" transform="rotate(-15 38 30)" fill="#fbff5c"/>
+<ellipse cx="58" cy="22" rx="7" ry="20" fill="#f28a0c"/>
+<ellipse cx="80" cy="30" rx="7" ry="19" transform="rotate(12 80 30)" fill="#68cc5a"/>
+<ellipse cx="97" cy="46" rx="6" ry="17" transform="rotate(28 97 46)" fill="#8f5bd0"/><ellipse cx="22" cy="62" rx="6" ry="17"transform="rotate(-50 22 62)" fill="#e8667a"/>
+<path d="M36 66C42 48 78 44 90 60C100 76 84 108 62 108C40 108 26 86 36 66Z" fill="#6a8cf8"/>
+<text x="60" y="88" text-anchor="middle" font-size="42" font-weight="700" font-family="'Segoe Print','Comic Sans MS',cursive" fill="#e8130a">Юма</text>
+</svg>
+<div><b style="font-size:20px">Юма</b><div class="mut">витрина детских работ · ЦДЮТТ</div></div>
+<nav id="nav"><a href="#catalog">Витрина</a><a href="#sell">  Продать</a><a href="#incubator">Инкубатор</a><a href="#admin">Админ</a></nav>
+</header>
+<main id="app"></main>
+<div id="m"></div>
+<script>
+var PAL=["#ff5e62","#ff9a3c","#ffd23f","#4cd964","#3fa9f5","#8f5bd0"],KEY="yuma_v1",ST=null,DB,PIN="1234",ok=false,sure=null;
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB)DB={products:[],orders:[],projects:[],circles:["3D-печать","Робототехника","Дерево и металл","Рукоделие","Дизайн"]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){alert("Нет места: фото слишком большие")}}
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function opts(arr,sel){return arr.map(function(x){return"<option"+(x==sel?" selected":"")+">"+esc(x)+"</option>"}).join("")}
+var F={q:"",cat:"",type:"",max:"",age:""};
+function route(){var h=location.hash.slice(1)||"catalog";
+document.querySelectorAll("nav a").forEach(function(a){a.className=a.getAttribute("href")=="#"+h?"on":""});
+if(h=="admin")admin();else if(h=="sell")sell();else if(h=="incubator")incubator();else catalog()}
+function catalog(){
+$("#app").innerHTML='<a class="big" href="#sell">🛍️  Хочу продать своё изделие</a><div class="bar"><input id="q" placeholder="Поиск по названию, автору…" value="'+esc(F.q)+'"><select id="cat"><option value="">Все кружки</option>'+opts(DB.circles,F.cat)+'</select><select id="type"><option value="">Любые</option><option value="ready"'+(F.type=="ready"?" selected":"")+'>Готово</option><option value="order"'+(F.type=="order"?" selected":"")+'>Под заказ</option></select><input id="max" type="number" min="0" placeholder="Цена до, ₽" value="'+esc(F.max)+'" style="width:120px"><input id="age" type="number" min="5" placeholder="Возраст автора" value="'+esc(F.age)+'" style="width:130px"></div><div id="list"></div>';
+["q","cat","type","max","age"].forEach(function(k){$("#"+k).oninput=function(){F[k]=this.value;list()}});list()}
+function list(){
+var r=DB.products.filter(function(p){if(p.ok===false)return false;var s=(p.name+" "+p.author+" "+p.desc).toLowerCase();
+return(!F.q||s.indexOf(F.q.toLowerCase())>-1)&&(!F.cat||p.circle==F.cat)&&(!F.type||p.type==F.type)&&(!F.max||p.price<=+F.max)&&(!F.age||+p.age==+F.age)});
+if(!r.length){$("#list").innerHTML='<div class="empty">'+(DB.products.length?"Ничего не найдено":"Пока нет работ. Первые изделия появятся, когда ребята добавят их в разделе «Админ».")+"</div>";return}
+$("#list").innerHTML='<div class="grid">'+r.map(function(p){return'<div class="card" style="--c:'+PAL[Math.max(0,DB.circles.indexOf(p.circle))%6]+'" data-id="'+p.id+'">'+(p.photo?'<img src="'+p.photo+'" alt="">':'<div class="ph" style="padding:0"></div>')+'<div><b>'+esc(p.name)+'</b><div class="mut">'+esc(p.author)+", "+esc(p.age)+" лет · "+esc(p.circle)+'</div><div><span class="price">'+(p.price?p.price+" ₽":"Цена по запросу")+'</span> <span class="tag">'+(p.type=="ready"?"готово":"под заказ")+"</span></div></div></div>"}).join("")+"</div>";
+document.querySelectorAll(".card").forEach(function(c){c.onclick=function(){card(c.dataset.id)}})}
+function card(id){var p=DB.products.filter(function(x){return x.id==id})[0];if(!p)return;$("#m").innerHTML='<div class="modal" id="mod"><div>'+(p.photo?'<img src="'+p.photo+'" alt="">':"")+'<h2>'+esc(p.name)+'</h2><p class="mut">Автор: '+esc(p.author)+", "+esc(p.age)+" лет · кружок «"+esc(p.circle)+"» · "+esc(p.inst)+"</p><p>"+esc(p.desc)+'</p><p class="price">'+(p.price?p.price+" ₽":"Цена по запросу")+'</p><form id="of"><input name="contact" required placeholder="Ваш телефон или e-mail"><input name="qty" type="number" min="1" value="1"><textarea name="comment" placeholder="Комментарий"></textarea><button>'+(p.type=="ready"?"Купить":"Заказать")+'</button><button type="button" class="g" id="cl">Закрыть</button></form></div></div>';
+$("#cl").onclick=function(){$("#m").innerHTML=""};
+$("#mod").onclick=function(e){if(e.target.id=="mod")$("#m").innerHTML=""};
+$("#of").onsubmit=function(e){e.preventDefault();var f=e.target;
+DB.orders.unshift({id:Date.now(),pid:p.id,name:p.name,contact:f.contact.value,qty:+f.qty.value||1,comment:f.comment.value,price:p.price,status:"новая",date:new Date().toLocaleDateString("ru-RU")});
+save();$("#m").innerHTML='<div class="modal"><div><h2>Заявка отправлена</h2><p>Администратор ЦДЮТТ свяжется с вами.</p><button id="cl">Хорошо</button></div></div>';$("#cl").onclick=function(){$("#m").innerHTML=""}}}
+var tab="p";
+function admin(){
+if(!ok){$("#app").innerHTML='<h2>Вход для администратора</h2><form id="lf" style="max-width:280px"><input type="password" id="pin" placeholder="PIN-код" required><button>Войти</button></form><p class="mut">Демо-PIN: 1234 (в рабочей версии вход проверяет сервер).</p>';
+$("#lf").onsubmit=function(e){e.preventDefault();if($("#pin").value==PIN){ok=true;admin()}else alert("Неверный PIN")};return}
+var h='<div class="bar"><button class="'+(tab=="p"?"":"g")+'" data-t="p">Товары</button><button class="'+(tab=="o"?"":"g")+'" data-t="o">Заявки ('+DB.orders.filter(function(o){return o.status=="новая"}).length+')</button><button class="'+(tab=="c"?"":"g")+'" data-t="c">Кружки</button></div>';
+if(tab=="p"){h+='<h2>Добавить изделие</h2><form id="pf"><input name="name" required placeholder="Название"><input name="author" required placeholder="Автор (имя)"><input name="age" type="number" min="5" max="18" required placeholder="Возраст автора"><select name="circle">'+opts(DB.circles)+'</select><select name="type"><option value="ready">Готово</option><option value="order">Под заказ</option></select><input name="price" type="number" min="0" placeholder="Цена, ₽ (пусто — по запросу)"><textarea name="desc" placeholder="Описание"></textarea><input type="file" name="photo" accept="image/*"><button>Добавить</button></form><h2>Все изделия ('+DB.products.length+')</h2>';
+h+=DB.products.map(function(p){return'<div class="row"><span><b>'+esc(p.name)+'</b> <span class="mut">'+esc(p.author)+" · "+(p.price||"—")+' ₽</span>'+(p.ok===false?' <span class="tag">на проверке</span>':'')+'</span><span>'+(p.ok===false?'<button data-ok="'+p.id+'">Одобрить</button> ':'')+'<button class="d" data-del="'+p.id+'">'+(sure==p.id?"Точно удалить?":"Удалить")+"</button></span></div>"}).join("")}
+if(tab=="o"){var sum=0;DB.orders.forEach(function(o){if(o.status=="выполнена")sum+=(o.price||0)*o.qty});
+h+='<h2>Заявки</h2><p class="mut">Сумма выполненных: <b>'+sum+" ₽</b></p>"+(DB.orders.length?"":'<div class="empty">Заявок пока нет</div>');
+h+=DB.orders.map(function(o){return'<div class="row"><span><b>'+esc(o.name)+"</b> × "+o.qty+'<div class="mut">'+esc(o.contact)+" · "+o.date+(o.comment?" · "+esc(o.comment):"")+'</div></span><span><select data-st="'+o.id+'">'+opts(["новая","в работе","выполнена"],o.status)+'</select> <button class="d" data-delo="'+o.id+'">×</button></span></div>'}).join("")}
+if(tab=="c"){h+='<h2>Кружки</h2><form id="cf" style="grid-template-columns:1fr auto"><input name="n" required placeholder="Новый кружок или учреждение"><button>Добавить</button></form>'+DB.circles.map(function(c,i){return'<div class="row"><span>'+esc(c)+'</span><button class="d" data-delc="'+i+'">×</button></div>'}).join("")}$("#app").innerHTML=h;
+document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){tab=b.dataset.t;admin()}});
+document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var id=+b.dataset.del;if(sure==id){DB.products=DB.products.filter(function(p){return p.id!=id});sure=null;save()}else sure=id;admin()}});
+document.querySelectorAll("[data-ok]").forEach(function(b){b.onclick=function(){DB.products.forEach(function(p){if(p.id==b.dataset.ok)p.ok=true});save();admin()}});
+document.querySelectorAll("[data-delo]").forEach(function(b){b.onclick=function(){DB.orders=DB.orders.filter(function(o){return o.id!=b.dataset.delo});save();admin()}});
+document.querySelectorAll("[data-delc]").forEach(function(b){b.onclick=function(){DB.circles.splice(+b.dataset.delc,1);save();admin()}});
+document.querySelectorAll("[data-st]").forEach(function(s){s.onchange=function(){DB.orders.forEach(function(o){if(o.id==s.dataset.st)o.status=s.value});save();admin()}});
+if($("#cf"))$("#cf").onsubmit=function(e){e.preventDefault();DB.circles.push(e.target.n.value);save();admin()};
+if($("#pf"))$("#pf").onsubmit=function(e){e.preventDefault();var f=e.target;
+function add(photo){DB.products.unshift({id:Date.now(),name:f.name.value,author:f.author.value,age:+f.age.value,circle:f.circle.value,type:f.type.value,price:+f.price.value||0,desc:f.desc.value,photo:photo,inst:"ЦДЮТТ"});save();admin()}
+var file=f.photo.files[0];if(!file)return add("");
+var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,600/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);add(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(file)}}
+function sell(){
+$("#app").innerHTML='<h2>  Продать своё изделие</h2><p class="mut">Заполни карточку и добавь фото. После проверки администратором работа появится на витрине.</p><form id="sf"><input name="name" required placeholder="Название изделия"><input name="author" required placeholder="Твоё имя"><input name="age" type="number" min="5" max="18" required placeholder="Возраст"><select name="circle">'+opts(DB.circles)+'</select><select name="type"><option value="ready">Готово</option><option value="order">Под заказ</option></select><input name="price" type="number" min="0" placeholder="Цена, ₽"><textarea name="desc" placeholder="Расскажи об изделии"></textarea><input type="file" name="photo" accept="image/*"><button>Отправить на проверку</button></form>';
+$("#sf").onsubmit=function(e){e.preventDefault();var f=e.target;
+function add(photo){DB.products.unshift({id:Date.now(),name:f.name.value,author:f.author.value,age:+f.age.value,circle:f.circle.value,type:f.type.value,price:+f.price.value||0,desc:f.desc.value,photo:photo,inst:"ЦДЮТТ",ok:false});save();$("#app").innerHTML='<div class="empty"><h2>Готово! 🎉 </h2><p>Изделие отправлено на проверку. Скоро оно появится на витрине.</p><a class="big" href="#catalog">На витрину</a></div>'}
+var file=f.photo.files[0];if(!file)return add("");
+var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,600/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);add(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(file)}}
+function incubator(){
+var h='<h2>Бизнес-инкубатор</h2><p class="mut">Мини-проекты ребят: команда, себестоимость, цена, план продаж и статус. Прибыль делится по упрощённой схеме: 50% автору, 30% кружку, 20% центру.</p><form id="jf"><input name="name" required placeholder="Название проекта"><input name="team" required placeholder="Команда"><input name="cost" type="number" min="0" required placeholder="Себестоимость, ₽"><input name="price" type="number" min="0" required placeholder="Цена, ₽"><input name="plan" type="number"name="status"><option>идея</option><option>прототип</option><option>продаётся</option></select><button>Добавить проект</button></form><div style="margin-top:12px">';
+h+=DB.projects.length?DB.projects.map(function(p){var pr=p.price-p.cost;return'<div class="row"><span><b>'+esc(p.name)+'</b> <span class="tag">'+esc(p.status)+'</span><div class="mut">Команда: '+esc(p.team)+" · план: "+(p.plan||0)+" шт.</div><div class=\"mut\">Прибыль с 1 шт.: "+pr+" ₽ → автору "+(pr*.5).toFixed(0)+", кружку "+(pr*.3).toFixed(0)+", центру "+(pr*.2).toFixed(0)+'</div></span><span><select data-ps="'+p.id+'">'+opts(["идея","прототип","продаётся"],p.status)+'</select> <button class="d" data-dp="'+p.id+'">×</button></span></div>'}).join(""):'<div class="empty">Проектов пока нет</div>';
+$("#app").innerHTML=h+"</div>";
+$("#jf").onsubmit=function(e){e.preventDefault();var f=e.target;DB.projects.unshift({id:Date.now(),name:f.name.value,team:f.team.value,cost:+f.cost.value,price:+f.price.value,plan:+f.plan.value,status:f.status.value});save();incubator()};
+document.querySelectorAll("[data-dp]").forEach(function(b){b.onclick=function(){DB.projects=DB.projects.filter(function(p){return p.id!=b.dataset.dp});save();incubator()}});
+document.querySelectorAll("[data-ps]").forEach(function(s){s.onchange=function(){DB.projects.forEach(function(p){if(p.id==s.dataset.ps)p.status=s.value});save();incubator()}})}
+load();window.onhashchange=route;route();
+</script>
+</body>
